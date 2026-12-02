@@ -13,12 +13,13 @@ import {
 import {
   collection,
   addDoc,
-  getDocs,
+  onSnapshot,
+  updateDoc,
+  doc,
   serverTimestamp
 } from "firebase/firestore";
 
 import "./App.css";
-
 const googleProvider = new GoogleAuthProvider();
 
 
@@ -44,7 +45,36 @@ const handleGoogleSignIn = async () => {
     console.error("Google Sign-In Error:", error);
     alert("Google sign-in failed: " + error.message);
   }
+}
+
+const handleCallNext = async () => {
+  const nextPatient = patients.find(
+    (patient) => patient.status === "Waiting"
+  );
+
+  if (!nextPatient) {
+    alert("There are no patients waiting.");
+    return;
+  }
+
+  try {
+    await updateDoc(doc(db, "patients", nextPatient.id), {
+      status: "Serving"
+    });
+
+    setPatients((previousPatients) =>
+      previousPatients.map((patient) =>
+        patient.id === nextPatient.id
+          ? { ...patient, status: "Serving" }
+          : patient
+      )
+    );
+  } catch (error) {
+    console.error("Could not call next patient:", error);
+    alert("Unable to call the next patient.");
+  }
 };
+
 
   const [patients, setPatients] = useState([]);
   const [name, setName] = useState("");
@@ -52,27 +82,26 @@ const handleGoogleSignIn = async () => {
   const [reason, setReason] = useState("");
 
 
-useEffect(() => {
-  async function fetchPatients() {
-    try {
-      const snapshot = await getDocs(
-        collection(db, "patients")
-      );
 
-      const savedPatients = snapshot.docs.map(doc => ({
-        id: doc.id,
-        ...doc.data()
+useEffect(() => {
+  const unsubscribe = onSnapshot(
+    collection(db, "patients"),
+    (snapshot) => {
+      const savedPatients = snapshot.docs.map((item) => ({
+        id: item.id,
+        ...item.data()
       }));
 
       setPatients(savedPatients);
-
-    } catch (error) {
+    },
+    (error) => {
       console.error("Error fetching patients:", error);
     }
-  }
+  );
 
-  fetchPatients();
+  return () => unsubscribe();
 }, []);
+
 
 
 async function registerPatient(e) {
@@ -83,7 +112,7 @@ async function registerPatient(e) {
     phone: phone,
     reason: reason,
     status: "Waiting",
-    queueNumber: Date.now(),
+    queueNumber: patients.length + 1,
     createdAt: serverTimestamp()
   };
 
@@ -113,24 +142,27 @@ async function registerPatient(e) {
   }
 
 
-
-  setPatients([...patients, newPatient]);
-
-  setName("");
-  setPhone("");
-  setReason("");
 }
-  function updatePatient(id) {
-    const updatedPatients = patients.map((patient) => {
-      if (patient.id === id) {
-        return { ...patient, status: "Completed" };
-      }
-
-      return patient;
+  
+async function updatePatient(id) {
+  try {
+    await updateDoc(doc(db, "patients", id), {
+      status: "Completed"
     });
 
-    setPatients(updatedPatients);
+    setPatients((previousPatients) =>
+      previousPatients.map((patient) =>
+        patient.id === id
+          ? { ...patient, status: "Completed" }
+          : patient
+      )
+    );
+  } catch (error) {
+    console.error("Error updating patient:", error);
+    alert("Could not update patient status.");
   }
+}
+
 if (!user) {
   return (
     <div className="auth-container">
@@ -175,7 +207,9 @@ const handleLogout = async () => {
         <header className="topbar">
   <h1>Reception Dashboard</h1>
   <p>Welcome back!</p>
-
+  <button onClick={handleCallNext}>
+  Call Next Patient
+    </button>
   <button onClick={handleLogout}>
     Logout
   </button>
