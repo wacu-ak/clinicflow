@@ -7,7 +7,10 @@ import {
 } from "firebase/firestore";
 import BookAppointment from "./BookAppointment";
 import MyAppointments from "./MyAppointments";
+
 function PatientPortal({ onBack }) {
+  const [showAppointments, setShowAppointments] = useState(false);
+  const [showBooking, setShowBooking] = useState(false); 
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [reason, setReason] = useState("");
@@ -24,7 +27,7 @@ function PatientPortal({ onBack }) {
       queueNumber: Date.now(),
       createdAt: serverTimestamp()
     };
-  const [showBooking, setShowBooking] = useState(false);
+
     try {
       const docRef = await addDoc(
         collection(db, "patients"),

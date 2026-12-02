@@ -21,6 +21,7 @@ import {
 
 import "./App.css";
 import PatientPortal from "./PatientPortal";
+import AppointmentsManager from "./AppointmentManager";
 const googleProvider = new GoogleAuthProvider();
 
 
@@ -225,7 +226,7 @@ if (!user) {
     Logout
   </button>
 </header>
-
+<AppointmentsManager />
         <section className="welcome">
           <div>
             <h2>Manage your patients</h2>
