@@ -6,7 +6,7 @@ import {
   serverTimestamp
 } from "firebase/firestore";
 import BookAppointment from "./BookAppointment";
-
+import MyAppointments from "./MyAppointments";
 function PatientPortal({ onBack }) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -41,13 +41,20 @@ function PatientPortal({ onBack }) {
       alert("Could not register. Please try again.");
     }
   };
+  if (showAppointments) {
+  return (
+    <MyAppointments
+      onBack={() => setShowAppointments(false)}
+    />
+  );
+}
   if (showBooking) {
   return (
     <BookAppointment
       onBack={() => setShowBooking(false)}
     />
   );
-}
+} 
   return (
     <div className="patient-portal">
       <h1>ClinicFlow</h1>
@@ -55,6 +62,9 @@ function PatientPortal({ onBack }) {
       <button onClick={() => setShowBooking(true)}>
   Book an Appointment
       </button>
+     <button onClick={() => setShowAppointments(true)}>
+  My Appointments
+</button>
       <p>Welcome! Register your visit below.</p>
     <button onClick={onBack}> 
         Back to Login
