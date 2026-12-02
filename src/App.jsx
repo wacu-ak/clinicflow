@@ -34,6 +34,7 @@ function App() {
 
   return () => unsubscribe();
 }, []);
+  const [view, setView] = useState("login");
   const handleGoogleSignIn = async () => {
   try {
     const result = await signInWithPopup(auth, googleProvider);
@@ -187,7 +188,6 @@ if (!user) {
     </div>
   );
 }
-}
 
  const handleLogout = async () => {
   try {
@@ -196,7 +196,7 @@ if (!user) {
   } catch (error) {
     console.error("Logout failed:", error);
   }
-};
+  };
 
   return (
     <div className="app-shell">
@@ -339,5 +339,5 @@ if (!user) {
     </div>
   );
 
-
+}
 export default App;
