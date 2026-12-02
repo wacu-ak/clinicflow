@@ -20,6 +20,7 @@ import {
 } from "firebase/firestore";
 
 import "./App.css";
+import PatientPortal from "./PatientPortal";
 const googleProvider = new GoogleAuthProvider();
 
 
@@ -33,8 +34,7 @@ function App() {
 
   return () => unsubscribe();
 }, []);
-
-const handleGoogleSignIn = async () => {
+  const handleGoogleSignIn = async () => {
   try {
     const result = await signInWithPopup(auth, googleProvider);
 
@@ -47,7 +47,7 @@ const handleGoogleSignIn = async () => {
   }
 }
 
-const handleCallNext = async () => {
+  const handleCallNext = async () => {
   const nextPatient = patients.find(
     (patient) => patient.status === "Waiting"
   );
@@ -72,6 +72,8 @@ const handleCallNext = async () => {
   } catch (error) {
     console.error("Could not call next patient:", error);
     alert("Unable to call the next patient.");
+
+  const [view, setView] = useState("home");
   }
 };
 
@@ -144,7 +146,7 @@ async function registerPatient(e) {
 
 }
   
-async function updatePatient(id) {
+  async function updatePatient(id) {
   try {
     await updateDoc(doc(db, "patients", id), {
       status: "Completed"
@@ -163,22 +165,31 @@ async function updatePatient(id) {
   }
 }
 
+ if (view === "patient") {
+  return <PatientPortal />;
+}
+
 if (!user) {
   return (
     <div className="auth-container">
       <h1>ClinicFlow</h1>
       <p>Welcome to your clinic management system.</p>
 
-      <h2>Sign in to continue</h2>
+      <h2>How would you like to continue?</h2>
+
+      <button onClick={() => setView("patient")}>
+        Patient Portal
+      </button>
 
       <button onClick={handleGoogleSignIn}>
-        Continue with Google
+        Reception Staff Login
       </button>
     </div>
   );
 }
+}
 
-const handleLogout = async () => {
+ const handleLogout = async () => {
   try {
     await signOut(auth);
     setUser(null);
@@ -327,6 +338,6 @@ const handleLogout = async () => {
       </main>
     </div>
   );
-}
+
 
 export default App;

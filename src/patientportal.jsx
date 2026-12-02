@@ -7,7 +7,7 @@ import {
   serverTimestamp
 } from "firebase/firestore";
 
-function PatientPortal() {
+function PatientPortal({ onBack }) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [reason, setReason] = useState("");
@@ -47,7 +47,9 @@ function PatientPortal() {
       <h1>ClinicFlow</h1>
       <h2>Patient Registration</h2>
       <p>Welcome! Register your visit below.</p>
-
+    <button onClick={onBack}> 
+        Back to Login
+    </button>
       {queueNumber ? (
         <div>
           <h3>Registration Successful!</h3>
