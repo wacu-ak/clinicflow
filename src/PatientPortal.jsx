@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { db } from "./firebase";
 import {
@@ -6,6 +5,7 @@ import {
   addDoc,
   serverTimestamp
 } from "firebase/firestore";
+import BookAppointment from "./BookAppointment";
 
 function PatientPortal({ onBack }) {
   const [name, setName] = useState("");
@@ -24,7 +24,7 @@ function PatientPortal({ onBack }) {
       queueNumber: Date.now(),
       createdAt: serverTimestamp()
     };
-
+  const [showBooking, setShowBooking] = useState(false);
     try {
       const docRef = await addDoc(
         collection(db, "patients"),
@@ -41,17 +41,27 @@ function PatientPortal({ onBack }) {
       alert("Could not register. Please try again.");
     }
   };
-
+  if (showBooking) {
+  return (
+    <BookAppointment
+      onBack={() => setShowBooking(false)}
+    />
+  );
+}
   return (
     <div className="patient-portal">
       <h1>ClinicFlow</h1>
       <h2>Patient Registration</h2>
+      <button onClick={() => setShowBooking(true)}>
+  Book an Appointment
+      </button>
       <p>Welcome! Register your visit below.</p>
     <button onClick={onBack}> 
         Back to Login
     </button>
       {queueNumber ? (
         <div>
+        
           <h3>Registration Successful!</h3>
           <p>Your queue number is:</p>
           <h1>{queueNumber}</h1>
