@@ -8,7 +8,7 @@ import {
 import BookAppointment from "./BookAppointment";
 import MyAppointments from "./MyAppointments";
 
-function PatientPortal({ onBack }) {
+function PatientPortal({ onBackToLogin }) {
   const [showAppointments, setShowAppointments] = useState(false);
   const [showBooking, setShowBooking] = useState(false); 
   const [name, setName] = useState("");
@@ -69,7 +69,7 @@ function PatientPortal({ onBack }) {
   My Appointments
 </button>
       <p>Welcome! Register your visit below.</p>
-    <button onClick={onBack}> 
+    <button onClick={onBackToLogin}> 
         Back to Login
     </button>
       {queueNumber ? (

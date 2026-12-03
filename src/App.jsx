@@ -36,6 +36,7 @@ function App() {
   return () => unsubscribe();
 }, []);
   const [view, setView] = useState("login");
+  const [activeTab, setActiveTab] = useState("overview");
   const handleGoogleSignIn = async () => {
   try {
     const result = await signInWithPopup(auth, googleProvider);
@@ -168,7 +169,7 @@ async function registerPatient(e) {
 }
 
  if (view === "patient") {
-  return <PatientPortal />;
+  return <PatientPortal onBackToLogin={() => setView("login")} />;
 }
 
 if (!user) {
@@ -189,7 +190,7 @@ if (!user) {
     </div>
   );
 }
-
+ 
  const handleLogout = async () => {
   try {
     await signOut(auth);
@@ -205,11 +206,28 @@ if (!user) {
       <aside className="sidebar">
         <h2>ClinicFlow</h2>
 
-        <nav>
-          <p>Overview</p>
-          <p>Patients</p>
-          <p>Patient Queue</p>
-        </nav>
+       <nav>
+   <button
+    className={activeTab === "overview" ? "active" : ""}
+    onClick={() => setActiveTab("overview")}
+   >
+    Overview
+   </button>
+
+   <button
+    className={activeTab === "patients" ? "active" : ""}
+    onClick={() => setActiveTab("patients")}
+   >
+    Patients
+   </button>
+
+   <button
+    className={activeTab === "queue" ? "active" : ""}
+    onClick={() => setActiveTab("queue")}
+   >
+    Patient Queue
+   </button>
+       </nav> 
 
         <small>Reception Staff</small>
       </aside>
