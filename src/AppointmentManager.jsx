@@ -4,10 +4,9 @@ import {
   collection,
   onSnapshot,
   doc,
-  updateDoc
+  updateDoc,
+  deleteDoc
 } from "firebase/firestore";
-
-import { doc, updateDoc } from "firebase/firestore";
 
 const updatePatientStatus = async (id, newStatus) => {
   try {
@@ -19,7 +18,6 @@ const updatePatientStatus = async (id, newStatus) => {
   }
 };
 
-import { doc, deleteDoc } from "firebase/firestore";
 
 const deletePatient = async (id) => {
   try {
