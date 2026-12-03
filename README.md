@@ -1,16 +1,94 @@
-# React + Vite
+# ClinicFlow 
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+### A Clinic Management System
 
-Currently, two official plugins are available:
+ClinicFlow is a web-based clinic management system designed to simplify patient registration, appointment management, and reception operations.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+The project aims to improve how clinics organize patient information and manage daily activities through a simple and accessible interface.
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Reception Dashboard
+- Staff login using Firebase Authentication.
+- Dashboard overview.
+- Patient registration and management.
+- Patient queue management.
+- Updating patient statuses.
 
-## Expanding the ESLint configuration
+### Patient Portal
+- A separate portal for patients.
+- Patient registration.
+- Appointment-related functionality.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Technologies Used
+
+- **React.js** – Frontend development.
+- **JavaScript** – Application functionality.
+- **CSS** – Styling and layout.
+- **Firebase Authentication** – User authentication.
+- **Cloud Firestore** – Database and data storage.
+- **GitHub** – Version control.
+- **Vercel** – Deployment.
+
+## Getting Started
+
+To run the project locally:
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/wacu-ak/clinicflow.git
+```
+
+### 2. Navigate into the project
+
+```bash
+cd clinicflow
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Start the development server
+
+```bash
+npm run dev
+```
+
+Open the local URL provided in your terminal.
+
+## Project Structure
+
+```text
+clinicflow/
+├── public/
+├── src/
+│   ├── App.jsx
+│   ├── App.css
+│   ├── PatientPortal.jsx
+│   ├── AppointmentManager.jsx
+│   └── firebase.js
+├── package.json
+├── package-lock.json
+└── README.md
+```
+
+
+## Current Development Status
+
+ClinicFlow is a student development project and is still a work in progress.
+
+Some features are implemented, while others require further development and testing. In particular, patient-side appointment functionality and certain Firebase database operations have known limitations.
+
+## Future Improvements
+
+- Complete patient appointment booking.
+- Implement patient appointment history.
+- Improve database permissions and security.
+- Improve validation and error handling.
+- Complete testing of all application features.
+
+
