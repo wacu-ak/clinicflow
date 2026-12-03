@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from "react";
 import { db } from "./firebase";
 import {
@@ -7,6 +6,29 @@ import {
   doc,
   updateDoc
 } from "firebase/firestore";
+
+import { doc, updateDoc } from "firebase/firestore";
+
+const updatePatientStatus = async (id, newStatus) => {
+  try {
+    await updateDoc(doc(db, "patients", id), {
+      status: newStatus
+    });
+  } catch (error) {
+    console.error("Error updating patient:", error);
+  }
+};
+
+import { doc, deleteDoc } from "firebase/firestore";
+
+const deletePatient = async (id) => {
+  try {
+    await deleteDoc(doc(db, "patients", id));
+  } catch (error) {
+    console.error("Error deleting patient:", error);
+  }
+};
+
 
 function AppointmentsManager() {
   const [appointments, setAppointments] = useState([]);
