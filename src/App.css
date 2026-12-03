@@ -1,149 +1,236 @@
- {
+
+* {
   box-sizing: border-box;
 }
 
-body {
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
   margin: 0;
-  background: #F5F7F9;
-  color: #293747;
-  font-family: 'Inter', Arial, sans-serif;
-  font-size: 14px;
-  line-height: 1.6;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100vh;
+  background: #000000;
+}
+
+body {
+  font-family: "Lexend", Arial, sans-serif;
+  color: #f5f5f5;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #000000;
+}
+
+* {
+  max-width: 100%;
 }
 
 button,
 input,
-textarea,
-select {
+select,
+textarea {
   font: inherit;
 }
 
-button {
-  cursor: pointer;
-  border: none;
-  border-radius: 7px;
-  padding: 12px 20px;
-  background: #24364B;
-  color: #FFFFFF;
-  font-weight: 600;
-  transition: background 0.2s ease;
+/* SHARED SCREEN BACKGROUND */
+.auth-container,
+.patient-portal,
+.main-content,
+.app-container,
+.dashboard,
+main {
+  background: #000000;
+  color: #f5f5f5;
 }
 
-button:hover {
-  background: #438C88;
-}
-
-
-.welcome-screen {
-  min-height: 100vh;
+/* WELCOME / LOGIN SCREEN */
+.auth-container {
   width: 100%;
+  min-height: 100vh;
+  padding: 32px 20px;
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 40px 20px;
-  background: #F5F7F9;
-}
-
-.welcome-content {
-  width: 100%;
-  max-width: 760px;
-  padding: 65px 50px;
   text-align: center;
-  background: #FFFFFF;
-  border: 1px solid #E3E8ED;
-  border-radius: 14px;
+  gap: 18px;
+  margin: 0 auto;
 }
 
-.welcome-content h1 {
-  font-size: 40px;
-  color: #24364B;
-  margin: 0 0 18px;
+.auth-container h1 {
+  margin: 0 0 8px;
+  color: #ffffff;
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -1px;
 }
 
-.welcome-content p {
-  font-size: 16px;
-  color: #758293;
-  margin-bottom: 35px;
+.auth-container h2 {
+  margin: 14px 0 8px;
+  color: #ffffff;
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
 }
 
-.welcome-content h2 {
-  font-size: 23px;
-  color: #344C65;
-  margin-bottom: 30px;
-}
-
-.welcome-actions {
-  display: flex;
-  justify-content: center;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-
-.welcome-actions button {
-  min-width: 200px;
-  padding: 15px 24px;
-}
-
-
-.patient-portal {
-  width: calc(100% - 40px);
-  max-width: 850px;
-  margin: 40px auto;
-  padding: 35px;
-  background: #FFFFFF;
-  border: 1px solid #E3E8ED;
-  border-radius: 12px;
-}
-
-.patient-portal h1,
-.patient-portal h2,
-.patient-portal h3 {
-  color: #24364B;
-  margin-bottom: 18px;
-}
-
-.patient-portal p {
-  margin-bottom: 22px;
+.auth-container p {
+  max-width: 600px;
+  margin: 0 auto 12px;
+  color: #bdbdbd;
   line-height: 1.7;
 }
 
-.patient-portal button {
-  margin: 8px 8px 18px 0;
+.auth-container button {
+  width: min(100%, 300px);
+  min-height: 48px;
+  margin: 5px auto;
+  padding: 12px 22px;
+  border: 1px solid #35b6a4;
+  border-radius: 9px;
+  background: #168f80;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
-.patient-portal form {
+.auth-container button:hover {
+  background: #117568;
+  transform: translateY(-2px);
+}
+
+/* RECEPTION / DASHBOARD */
+.main-content {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 32px 24px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin-top: 22px;
+  align-items: center;
+  color: #f5f5f5;
 }
 
-.patient-portal label {
-  font-weight: 600;
-  margin-bottom: 4px;
-}
-
-form {
+.main-content > section,
+.main-content > div {
   width: 100%;
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
+.topbar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 18px 24px;
+  background: #111111;
+  border: 1px solid #292929;
+  border-radius: 12px;
+  color: #ffffff;
+}
+
+.topbar h1,
+.topbar h2 {
+  margin: 0;
+  color: #ffffff;
+}
+
+.sidebar {
+  background: #101010;
+  color: #ffffff;
+  border-right: 1px solid #292929;
+}
+
+.welcome {
+  width: 100%;
+  max-width: 900px;
+  margin: 28px auto;
+  padding: 24px;
+  text-align: center;
+}
+
+.welcome h1,
+.welcome h2,
+.welcome p {
+  color: #ffffff;
+}
+
+/* PANELS AND SECTIONS */
+.form-panel,
+.patient-portal section,
+.main-content section,
+.dashboard section {
+  width: 100%;
+  margin: 20px auto;
+  padding: 24px;
+  background: #111111;
+  border: 1px solid #292929;
+  border-radius: 12px;
+  color: #f5f5f5;
+}
+
+.form-panel h2,
+.form-panel h3,
+.main-content h2,
+.main-content h3,
+.patient-portal h2,
+.patient-portal h3 {
+  margin-top: 0;
+  color: #ffffff;
+  text-align: center;
+}
+
+.form-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #e5e5e5;
+  font-weight: 500;
+}
+
+/* FORM FIELDS */
 input,
-textarea,
-select {
+select,
+textarea {
   width: 100%;
-  padding: 12px 14px;
-  border: 1px solid #D5DDE5;
+  min-height: 44px;
+  padding: 11px 13px;
+  border: 1px solid #444444;
   border-radius: 7px;
-  background: #FFFFFF;
-  color: #293747;
   outline: none;
+  background: #1b1b1b;
+  color: #ffffff;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #999999;
 }
 
 input:focus,
-textarea:focus,
-select:focus {
-  border-color: #438C88;
-  box-shadow: 0 0 0 2px rgba(67, 140, 136, 0.12);
+select:focus,
+textarea:focus {
+  border-color: #35b6a4;
+  box-shadow: 0 0 0 2px rgba(53, 182, 164, 0.18);
 }
 
 textarea {
@@ -151,230 +238,148 @@ textarea {
   resize: vertical;
 }
 
+/* BUTTONS */
+button {
+  min-height: 42px;
+  padding: 10px 18px;
+  border: 1px solid #35b6a4;
+  border-radius: 7px;
+  background: #168f80;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+button:hover {
+  background: #117568;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
 form button {
-  margin-top: 10px;
-  min-height: 44px;
+  margin-top: 12px;
 }
 
-
-.main-content {
-  width: 100%;
-  padding: 30px;
-  background: #F5F7F9;
-}
-
-.topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 15px;
-  padding: 20px 25px;
-  background: #FFFFFF;
-  border-bottom: 1px solid #E3E8ED;
-}
-
-.topbar h1,
-.topbar h2 {
-  color: #24364B;
-}
-
-.sidebar {
-  background: #24364B;
-  color: #FFFFFF;
-  padding: 24px;
-}
-
-.welcome {
-  margin-bottom: 25px;
-}
-
-.card,
-.patient-card,
-.appointment-card,
-.stat-card {
-  background: #FFFFFF;
-  border: 1px solid #E3E8ED;
-  border-radius: 10px;
-  padding: 24px;
-  margin-bottom: 22px;
-}
-
-.card h2,
-.card h3,
-.patient-card h3,
-.appointment-card h3 {
-  color: #24364B;
-  margin-top: 0;
-  margin-bottom: 16px;
-}
-
-
+/*  TABLES */
 table {
   width: 100%;
   border-collapse: collapse;
-  background: #FFFFFF;
-  margin-top: 15px;
+  margin: 18px auto;
+  background: #111111;
+  color: #f5f5f5;
 }
 
 th,
 td {
-  padding: 14px;
+  padding: 13px 12px;
+  border: 1px solid #333333;
   text-align: left;
-  border-bottom: 1px solid #E3E8ED;
 }
 
 th {
-  background: #F0F4F6;
-  color: #24364B;
-  font-weight: 600;
+  background: #1b1b1b;
+  color: #ffffff;
+}
+
+tr:nth-child(even) {
+  background: #171717;
 }
 
 tr:hover {
-  background: #F8FAFB;
+  background: #222222;
 }
 
-.appointment-container,
-.appointments-container,
-.appointments-manager {
+/* GENERAL TEXT AND LINKS */
+h1,
+h2,
+h3,
+h4 {
+  color: #ffffff;
+}
+
+p {
+  color: #c8c8c8;
+  line-height: 1.6;
+}
+
+a {
+  color: #53cbbb;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid #333333;
+  margin: 24px 0;
+}
+
+/* PATIENT PORTAL AND APPOINTMENTS */
+.patient-portal {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.patient-portal > * {
   width: 100%;
   max-width: 1100px;
-  margin: 30px auto;
-  padding: 25px;
-  background: #FFFFFF;
-  border: 1px solid #E3E8ED;
-  border-radius: 10px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
-.status,
-.status-badge {
-  display: inline-block;
-  padding: 5px 12px;
-  border-radius: 20px;
-  background: #E5F1EF;
-  color: #367572;
-  font-size: 12px;
-  font-weight: 600;
+.patient-portal button {
+  margin: 6px;
 }
 
-
-.login-container {
-  width: 100%;
-  max-width: 450px;
-  margin: 60px auto;
-  padding: 35px;
-  background: #FFFFFF;
-  border: 1px solid #E3E8ED;
-  border-radius: 12px;
-}
-
-.login-container h2 {
-  color: #24364B;
-  margin-bottom: 24px;
-}
-
-
+/* MOBILE RESPONSIVENESS */
 @media (max-width: 700px) {
-  .welcome-content {
-    padding: 40px 20px;
+  #root {
+    align-items: stretch;
   }
 
-  .welcome-content h1 {
-    font-size: 32px;
+  .auth-container {
+    min-height: 100vh;
+    padding: 24px 16px;
   }
 
-  .welcome-actions {
-    flex-direction: column;
-  }
-
-  .welcome-actions button {
-    width: 100%;
-  }
-
+  .main-content,
   .patient-portal {
-    width: calc(100% - 30px);
-    margin: 15px auto;
-    padding: 22px;
+    padding: 18px 12px;
   }
 
-  .main-content {
+  .form-panel,
+  .patient-portal section,
+  .main-content section,
+  .dashboard section {
+    padding: 17px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
     padding: 16px;
   }
 
-  .card,
-  .patient-card,
-  .appointment-card {
-    padding: 18px;
-  }
-
-  .appointment-container,
-  .appointments-container,
-  .appointments-manager {
-    padding: 15px;
-    overflow-x: auto;
-  }
-
   table {
-    min-width: 600px;
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
   }
 
-  .login-container {
-    margin: 25px 15px;
-    width: auto;
+  th,
+  td {
+    padding: 10px;
   }
 }
-
-.main-content {
-  flex: 1;
-  min-width: 0;
-  padding: 35px;
-}
-
-.sidebar {
-  width: 240px;
-  min-width: 240px;
-  min-height: 100vh;
-  padding: 25px 18px;
-  background: #24364B;
-  color: white;
-}
-
-.sidebar h2,
-.sidebar h3 {
-  color: white;
-  margin-bottom: 25px;
-}
-
-.sidebar a,
-.sidebar button {
-  display: block;
-  width: 100%;
-  text-align: left;
-  margin-bottom: 12px;
-}
-
-.topbar {
-  width: 100%;
-  padding: 20px 25px;
-  background: white;
-  border-bottom: 1px solid #E3E8ED;
-}
-
-.main-content section,
-.main-content .card,
-.main-content .appointments-manager {
-  margin-bottom: 25px;
-}
-
-@media (max-width: 700px) {
-  .sidebar {
-    width: 100%;
-    min-width: 0;
-    min-height: auto;
-  }
-
-  .main-content {
-    padding: 18px;
-  }
-}
-
