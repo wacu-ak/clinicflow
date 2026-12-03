@@ -244,117 +244,180 @@ if (!user) {
     Logout
   </button>
 </header>
-<AppointmentsManager />
-        <section className="welcome">
-          <div>
-            <h2>Manage your patients</h2>
-            <p>Register patients and keep track of their visits.</p>
-          </div>
-        </section>
 
-        <section className="form-panel">
-          <h3>Register a new patient</h3>
+{activeTab === "overview" && (
+  <>
+    <AppointmentsManager />
 
-          <form onSubmit={registerPatient}>
+    <section className="welcome">
+      <div>
+        <h2>Welcome to ClinicFlow</h2>
+        <p>Manage your patients and keep track of their visits.</p>
+      </div>
+    </section>
 
-            <div className="form-grid">
+    <section className="form-panel">
+      <h3>Today's Overview</h3>
+      <p>Total registered patients: {patients.length}</p>
+      <p>
+        Patients waiting:{" "}
+        {patients.filter((patient) => patient.status === "Waiting").length}
+      </p>
+    </section>
+  </>
+)}
 
-              <label>
-                Patient name
-                <input
-                  type="text"
-                  placeholder="Enter full name"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  required
-                />
-              </label>
+{activeTab === "patients" && (
+  <>
+    <section className="welcome">
+      <div>
+        <h2>Manage your patients</h2>
+        <p>Register patients and keep track of their visits.</p>
+      </div>
+    </section>
 
-              <label>
-                Phone number
-                <input
-                  type="tel"
-                  placeholder="Enter phone number"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  required
-                />
-              </label>
+    <section className="form-panel">
+      <h3>Register a new patient</h3>
 
-              <label className="full-width">
-                Reason for visit
-                <input
-                  type="text"
-                  placeholder="Why is the patient visiting?"
-                  value={reason}
-                  onChange={(e) => setReason(e.target.value)}
-                  required
-                />
-              </label>
+      <form onSubmit={registerPatient}>
+        <div className="form-grid">
+          <label>
+            Patient name
+            <input
+              type="text"
+              placeholder="Enter full name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              required
+            />
+          </label>
 
-            </div>
+          <label>
+            Phone number
+            <input
+              type="tel"
+              placeholder="Enter phone number"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              required
+            />
+          </label>
 
-            <button className="primary-button" type="submit">
-              Register Patient
-            </button>
+          <label className="full-width">
+            Reason for visit
+            <input
+              type="text"
+              placeholder="Why is the patient visiting?"
+              value={reason}
+              onChange={(e) => setReason(e.target.value)}
+              required
+            />
+          </label>
+        </div>
 
-          </form>
-        </section>
+        <button className="primary-button" type="submit">
+          Register Patient
+        </button>
+      </form>
+    </section>
 
-        <section className="queue-section">
+    <section className="queue-section">
+      <h3>Registered Patients</h3>
 
-          <h3>Today's Patient Queue</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Patient</th>
+            <th>Phone</th>
+            <th>Reason</th>
+            <th>Status</th>
+            <th>Queue No.</th>
+            <th>Action</th>
+          </tr>
+        </thead>
 
-          <table>
-            <thead>
-              <tr>
-                <th>Patient</th>
-                <th>Phone</th>
-                <th>Reason</th>
-                <th>Status</th>
-                <th>Action</th>
-                <th>Queue No.</th>
+        <tbody>
+          {patients.length === 0 ? (
+            <tr>
+              <td colSpan="6">No patients registered yet.</td>
+            </tr>
+          ) : (
+            patients.map((patient) => (
+              <tr key={patient.id}>
+                <td>{patient.name}</td>
+                <td>{patient.phone}</td>
+                <td>{patient.reason}</td>
+                <td>{patient.status}</td>
+                <td>{patient.queueNumber}</td>
+                <td>
+                  {patient.status === "Waiting" && (
+                    <button
+                      type="button"
+                      onClick={() => updatePatient(patient.id)}
+                    >
+                      Mark completed
+                    </button>
+                  )}
+                </td>
               </tr>
-            </thead>
+            ))
+          )}
+        </tbody>
+      </table>
+    </section>
+  </>
+)}
 
-            <tbody>
+{activeTab === "queue" && (
+  <section className="queue-section">
+    <h2>Today's Patient Queue</h2>
+    <p>Patients currently waiting to be attended to.</p>
 
-              {patients.length === 0 ? (
-                <tr>
-                  <td colSpan="5">
-                    No patients registered yet.
-                  </td>
-                </tr>
-              ) : (
+    <table>
+      <thead>
+        <tr>
+          <th>Patient</th>
+          <th>Phone</th>
+          <th>Reason</th>
+          <th>Queue No.</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
 
-                patients.map((patient) => (
-                  <tr key={patient.id}>
-                    <td>{patient.name}</td>
-                    <td>{patient.phone}</td>
-                    <td>{patient.reason}</td>
-                    <td>{patient.status}</td>
-                    <td>{patient.queueNumber}</td>
+      <tbody>
+        {patients.filter((patient) => patient.status === "Waiting").length === 0 ? (
+          <tr>
+            <td colSpan="6">No patients currently waiting.</td>
+          </tr>
+        ) : (
+          patients
+            .filter((patient) => patient.status === "Waiting")
+            .map((patient) => (
+              <tr key={patient.id}>
+                <td>{patient.name}</td>
+                <td>{patient.phone}</td>
+                <td>{patient.reason}</td>
+                <td>{patient.queueNumber}</td>
+                <td>{patient.status}</td>
+                <td>
+                  <button
+                    type="button"
+                    onClick={() => updatePatient(patient.id)}
+                  >
+                    Mark completed
+                  </button>
+                </td>
+              </tr>
+            ))
+        )}
+      </tbody>
+    </table>
+  </section>
+)}
 
-                    <td>
-                      {patient.status === "Waiting" && (
-                        <button
-                          onClick={() => updatePatient(patient.id)}
-                        >
-                          Mark completed
-                        </button>
-                      )}
-                    </td>
-                  </tr>
-                ))
+</main>
 
-              )}
-
-            </tbody>
-          </table>
-
-        </section>
-
-      </main>
     </div>
   );
 
